@@ -6,6 +6,14 @@ A React/Vite front-end study exploring Arabic, right-to-left healthcare-interfac
 
 > **Do not use this app for health questions, triage, diagnosis, choosing treatment or deciding when or where to seek care. Do not enter patient or other personal information, supply an API key, or deploy the existing request flow.** A portfolio demonstration should be a separately isolated, offline UI-only edition using fictional non-medical states.
 
+## DEPI team dashboard case study
+
+[![DEPI report documentation checks](https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/actions/workflows/depi-report.yml/badge.svg?branch=main)](https://github.com/Ahmed-Mohamed-610/Smart-Triage-Egypt/actions/workflows/depi-report.yml)
+
+[Open the verified educational report explorer](https://ahmed-mohamed-610.github.io/portfolio/demos/depi-report/) · [Case study and team attribution](docs/depi-dashboard/README.md)
+
+The report explorer presents five original, published team dashboard images and aggregate values. Its checks cover report structure and scope only; this does not validate the experimental clinical interface or any decision logic.
+
 ## Technical structure
 
 - React 19, Vite 8 and Tailwind CSS 4.

@@ -1,43 +1,44 @@
-# Smart Triage Egypt — Arabic interface prototype
+# Smart Triage Egypt — Arabic interface design gallery
 
-**Status: unvalidated concept, not a medical service or a live clinical tool.**
+**Non-clinical, offline educational UI demonstration.** This repository preserves the history of Ahmed Khater's original Arabic RTL interface concept; the current app deliberately replaces the unvalidated symptom and remote-model workflow with a safe, fixed catalogue of fictional display states. It is not a clinical tool, health service, triage system, diagnosis or treatment adviser.
 
-A React/Vite front-end study exploring Arabic, right-to-left healthcare-interface design. The original work includes a landing page, selection controls, progress and result states, and a dashboard layout. The code also contains an experimental language-model request; it has not been evaluated or approved for clinical use.
+The burgundy/gold visual identity, Arabic-first RTL layout, interactive cards, preview and reset flows remain as a front-end study. The current UI has no symptom selection, free-text forms, personal records, model requests, medical recommendations, or health outputs.
 
-> **Do not use this app for health questions, triage, diagnosis, choosing treatment or deciding when or where to seek care. Do not enter patient or other personal information, supply an API key, or deploy the existing request flow.** A portfolio demonstration should be a separately isolated, offline UI-only edition using fictional non-medical states.
+## What is presented
 
-## Technical structure
+- A responsive Arabic RTL landing section and component gallery.
+- Three fixed, clearly labelled fictional display states, selectable by keyboard or mouse; preview, change selection, and reset.
+- A strict local-only design: no API calls, accounts, storage, third-party fonts or credentials. Production HTML specifies `connect-src 'none'`.
+- Reduced-motion support, visible keyboard focus, semantic controls and clear limitations.
 
-- React 19, Vite 8 and Tailwind CSS 4.
-- Responsive RTL layout, reusable visual components, animated state transitions.
-- `src/App.jsx`: original UI, front-end state and experimental request flow.
-- `src/index.css`: Tailwind entry point.
-- `vite.config.js`: development and production build configuration.
+## Run locally
 
-## Build-only review
+Node.js 24 was used for the previous audit; install a supported modern Node version and use the repository lockfile:
 
-Run from the repository directory with a supported Node version (original review used Node 24):
-
-```bash
+```sh
 npm ci
-npm run build
+npm run test
 npm run lint
+npm run build
+npm run preview
 ```
 
-These commands compile and statically inspect the front end; **they do not verify safety, clinical accuracy or privacy**. Do not set any live API credentials or use the interface with personal information. No live model requests were performed in the review.
+Open the local Preview address printed by Vite. The production build runs with local assets; development hot reload may be blocked by the strict network policy. Use only fictional UI states. No account or API key is needed.
 
-Observed review results:
-- Vite production build succeeds.
-- Oxlint returns exit code 0 with three warnings: unused scroll state, missing hook dependency, duplicate style key.
-- No automated application tests or clinical validation artifacts are present.
+## Historical context and limitations
 
-## Release blockers
+The original experimental source remains in Git history. It contained a model-request flow and claims about clinical data/precision without supporting provenance or clinical validation. Those claims and the request flow are excluded from the current application. Do not deploy older revisions or supply health data to them. The current gallery does not evaluate people, collect health records, predict urgency, or produce medical decisions. The tests check front-end states and absence of network/input code in the active source; they do not demonstrate clinical accuracy, regulatory compliance, medical safety, or production availability.
 
-1. The original page and model prompt claim a 30,000-patient dataset, clinical precision and operational statistics. No underlying dataset, provenance, evaluation report or clinical verification is included in this repository. These claims are unsupported and must not be presented as measured results.
-2. The front end constructs a third-party API request from entered health-related fields. That request is neither a privacy-preserving local operation nor proof of compliance. A safe educational preview must use fictional content and must not collect or transmit personal records.
-3. The client-side VITE-prefixed API credential is unsuitable for secrets. See [Vite's environment-variable documentation](https://vite.dev/guide/env-and-mode.html#protecting-secrets).
-4. The original response flow uses model-generated JSON to display urgency and action content. A build success does not establish correctness of those outputs; no live healthcare tool should be released without a qualified clinical/safety review, appropriate privacy/security safeguards, and validated clinical evidence.
+Original project: Ahmed Khater's Smart-Triage-Egypt repository. This edition is a portfolio demonstration of non-clinical UI design, retaining attribution and history.
 
-## Attribution
+## Verification evidence from this revision
 
-Original public project: Ahmed Khater's `Smart-Triage-Egypt` repository. This is an AI-assisted README/metadata audit revision; the original clinical decision/request logic was not modified. No clinical certification or regulatory compliance is asserted.
+![Actual RTL desktop interface after selecting example 03](docs/actual-desktop.png)
+
+[Actual mobile screenshot at 390 px](docs/actual-mobile.png).
+
+- Node 24.24.0 / npm 11.21.3; locked installation with `npm ci --ignore-scripts --no-audit --no-fund` succeeded.
+- Five Node unit tests passed, Oxlint exited 0, Vite production build succeeded.
+- Chromium browser smoke tests at desktop 1440×900 and mobile 390×844 exercised all three choices and preview states, reset, RTL, absence of input/form elements, and width/overflow checks. The local preview made exactly three same-origin asset requests and had zero browser page errors at each viewport.
+- Browser test source: `tests/browser_smoke.py`. With Python Playwright installed and a local Chromium executable, run against the local preview: `python tests/browser_smoke.py --url http://127.0.0.1:4198/ --chromium /path/to/chromium`.
+- Screenshots are from the actual browser-rendered production build, captured locally after clicking through the examples. No publication or clinical validation is implied.

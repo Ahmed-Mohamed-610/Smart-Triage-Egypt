@@ -1,0 +1,21 @@
+name: DEPI report documentation checks
+on:
+  push:
+    paths:
+      - 'docs/depi-dashboard/**'
+      - '.github/workflows/depi-report.yml'
+  pull_request:
+    paths:
+      - 'docs/depi-dashboard/**'
+      - '.github/workflows/depi-report.yml'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test docs/depi-dashboard/report.test.cjs

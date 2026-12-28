@@ -38,3 +38,15 @@ The following five original dashboard screenshots were published with the team's
 The values shown are from the team's constructed educational dataset; they are not independent measurements or validated national statistics. This project does not establish causation, clinical outcomes or effectiveness of an intervention. The Smart Triage prototype was an interface concept, not a clinical service or a tool for deciding where or when to seek care.
 
 This folder is documentation only and contains no executable healthcare workflow, personal data, credentials or patient-level dataset.
+
+## Accessible report explorer
+
+Open [`index.html`](index.html) after serving this folder over HTTP. This static bilingual companion preserves the five original screenshots and provides keyboard-navigable page tabs, text equivalents of the displayed summary indicators, chart descriptions, and a reproducibility checklist. The displayed values are manually transcribed from their corresponding published screenshots, including visibly rounded K/% values. No calculations are reconstructed, no live Power BI filters are simulated, and no new patient records are generated. The source report, dataset, denominator definitions, DAX measures, and editable Power BI file are unavailable for independent recomputation.
+
+```bash
+python -m http.server 8000 -d docs/depi-dashboard
+# Open http://localhost:8000
+node --test docs/depi-dashboard/report.test.cjs
+```
+
+Questions for a future authorized reproduction: What is the row-level unit and date range? Are displayed totals and subgroup denominators calculated under the same filter context? How are missing timestamps and repeat visits represented? Verify any formulas and reconcile rounded display values before drawing stronger conclusions.

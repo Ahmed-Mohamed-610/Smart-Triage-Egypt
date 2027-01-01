@@ -39,6 +39,10 @@ node --test docs/depi-dashboard/report.test.cjs
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs/depi-dashboard
 ```
 
+## Credential safety
+
+This repository intentionally works offline. Do not add API keys, service-account credentials, or other secrets to source files, frontend build variables, screenshots, or public deployment assets. Local environment and key files are ignored by Git. If a future feature requires an external service, keep its credentials in a separately secured backend, not the browser bundle.
+
 ## Browser verification
 
 With Python Playwright, Node Playwright and a local Chromium executable installed, leave the Vite preview running and run the following from the repository root. Set the executable path for your system.

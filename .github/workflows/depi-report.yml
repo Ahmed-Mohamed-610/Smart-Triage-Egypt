@@ -2,10 +2,18 @@ name: DEPI report documentation checks
 on:
   push:
     paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'index.html'
+      - '.gitignore'
       - 'docs/depi-dashboard/**'
       - '.github/workflows/depi-report.yml'
   pull_request:
     paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'index.html'
+      - '.gitignore'
       - 'docs/depi-dashboard/**'
       - '.github/workflows/depi-report.yml'
 permissions:
@@ -18,4 +26,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test docs/depi-dashboard/report.test.cjs
+      - name: Verify credential files stay untracked
+        run: |
+          git check-ignore -q .env
+          git check-ignore -q .env.production
+          git check-ignore -q example.key
+          if git ls-files | grep -Eq '(^|/)\.env($|\.)|\.(pem|key|p12|pfx)$'; then
+            echo "Unexpected tracked credential file"
+            exit 1
+          fi
+      - run: node --test tests/demo.test.js docs/depi-dashboard/report.test.cjs

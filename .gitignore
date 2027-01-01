@@ -23,5 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
-# Environment Variables
+# Environment variables and local credentials
 .env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
